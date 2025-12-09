@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TubeTracker Pro</title>
+    <link rel="stylesheet" href="https://bootswatch.com/5/cyborg/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .thumb-img {
+            width: 120px;
+            height: auto;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .thumb-img:hover {
+            transform: scale(1.05);
+        }
+
+        .card-img-top {
+            height: 180px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="p-4">
+    <div class="container">
+        <h1 class="text-center text-primary">Ratzon Moshe</h1>
+        <h1 class="text-center text-primary mb-4">🎵 Exercise Songs List</h1>
+
+        <div class="card border-primary mb-4">
+            <div class="card-body">
+                <form id="songForm" class="row g-2 align-items-center">
+                    <input type="hidden" id="songId">
+
+                    <div class="col-md-4">
+                        <input type="text" id="title" class="form-control" placeholder="Song Title" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="url" id="url" class="form-control" placeholder="YouTube URL" required>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" id="rating" class="form-control" placeholder="Rate (1-10)" min="1" max="10"
+                            required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" id="submitBtn" class="btn btn-success w-100">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+            <input type="text" id="search" class="form-control" style="width: 200px;" placeholder="Search...">
+
+            <div class="btn-group" role="group">
+                <input type="radio" class="btn-check" name="sort" id="sortNewest" value="newest" checked>
+                <label class="btn btn-outline-primary" for="sortNewest">Date</label>
+
+                <input type="radio" class="btn-check" name="sort" id="sortName" value="az">
+                <label class="btn btn-outline-primary" for="sortName">A-Z</label>
+
+                <input type="radio" class="btn-check" name="sort" id="sortRating" value="rating">
+                <label class="btn btn-outline-primary" for="sortRating">Rating</label>
+            </div>
+
+            <button id="viewToggleBtn" class="btn btn-info">
+                <i class="fas fa-th-large"></i> Card View
+            </button>
+        </div>
+
+        <div id="tableView">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Thumb</th>
+                        <th>Title</th>
+                        <th>Rating</th>
+                        <th>Link</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="songList"></tbody>
+            </table>
+        </div>
+
+        <div id="cardsView" class="row g-4 d-none">
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-white" id="videoModalLabel">Video Player</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe id="videoFrame" src="" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
